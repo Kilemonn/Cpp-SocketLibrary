@@ -18,16 +18,16 @@ FetchContent_MakeAvailable(googletest)
 
 
 set(SOURCE
-        serversocket/TCPServerSocketTest.cpp
-        socket/TCPSocketTest.cpp
-        socket/UDPSocketTest.cpp
-        ipc/StreamIPCSocketTest.cpp
-        ipc/DatagramIPCSocketTest.cpp
-        ipc/IPCServerSocketTest.cpp
+        cpp_socket_lib/address/socket_address_test.cpp
 
-        address/SocketAddressTest.cpp
+        cpp_socket_lib/socket/ipc/datagram_ipc_socket_test.cpp
+        cpp_socket_lib/socket/ipc/ipc_server_socket_test.cpp
+        cpp_socket_lib/socket/ipc/stream_ipc_socket_test.cpp
 
-        socket/ScenarioTest.cpp
+        cpp_socket_lib/socket/scenario_test.cpp
+        cpp_socket_lib/socket/tcp_server_socket_test.cpp
+        cpp_socket_lib/socket/tcp_socket_test.cpp
+        cpp_socket_lib/socket/udp_socket_test.cpp
 )
 
 add_executable(${PROJECT_NAME} ${SOURCE})

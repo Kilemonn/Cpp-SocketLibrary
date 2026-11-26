@@ -1,57 +1,37 @@
 cmake_minimum_required(VERSION 3.20)
 
 set(PROJECT_NAME CppSocketLibrary)
-project(${PROJECT_NAME} LANGUAGES CXX)
+project(CppSocketLibrary VERSION 0.7.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-project(${PROJECT_NAME} VERSION 0.7.1)
-
-set(HEADERS
-        src/serversocket/ServerSocket.h
-        src/serversocket/TCPServerSocket.h
-        src/socket/Socket.h
-        src/socket/ConnectionLessSocket.h
-        src/socket/ConnectionOrientedSocket.h
-        src/socket/TCPSocket.h
-        src/socket/UDPSocket.h
-        src/address/SocketAddress.h
-        src/ipc/StreamIPCSocket.h
-        src/ipc/IPCServerSocket.h
-        src/ipc/IPCSocket.h
-        src/ipc/DatagramIPCSocket.h
-        src/socketexceptions/BindingException.hpp
-        src/socketexceptions/SocketException.hpp
-        src/socketexceptions/TimeoutException.hpp
-        src/socketexceptions/SocketError.h
-
-        src/enums/InternetProtocolVersion.h
-)
+include(GNUInstallDirs)
 
 set(SOURCE
-        src/serversocket/TCPServerSocket.cpp
-        src/socket/Socket.cpp
-        src/socket/ConnectionOrientedSocket.cpp
-        src/socket/TCPSocket.cpp
-        src/socket/UDPSocket.cpp
-        src/socketexceptions/SocketError.cpp
-        src/address/SocketAddress.cpp
-        src/ipc/StreamIPCSocket.cpp
-        src/ipc/IPCServerSocket.cpp
-        src/ipc/IPCSocket.cpp
-        src/ipc/DatagramIPCSocket.cpp
+        src/cpp_socket_lib/address/socket_address.cpp
+        
+        src/cpp_socket_lib/socket/ipc/stream_ipc_socket.cpp
+        src/cpp_socket_lib/socket/ipc/datagram_ipc_socket.cpp
+        src/cpp_socket_lib/socket/ipc/ipc_server_socket.cpp
+        src/cpp_socket_lib/socket/ipc/ipc_socket.cpp
+
+        src/cpp_socket_lib/socket/socket.cpp
+        src/cpp_socket_lib/socket/udp_socket.cpp
+        src/cpp_socket_lib/socket/connection_oriented_socket.cpp
+        src/cpp_socket_lib/socket/tcp_server_socket.cpp
+        src/cpp_socket_lib/socket/tcp_socket.cpp
+
+        src/cpp_socket_lib/socket_exceptions/socket_error.cpp
 )
 
 # Project Configuration - Adding as a lib
-add_library(${PROJECT_NAME} STATIC ${SOURCE} ${HEADERS})
+add_library(${PROJECT_NAME} STATIC ${SOURCE})
 
-if(CMAKE_HOST_WIN32)
-
-endif()
-
-if(CMAKE_HOST_UNIX)
-
-endif()
+target_include_directories(${PROJECT_NAME}
+        PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
 
 add_subdirectory(tests)
